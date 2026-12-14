@@ -28,7 +28,9 @@
       })
       .then(({ url }) => {
         const target = new URL(url);
-        if (target.protocol !== 'https:' || !target.hostname.endsWith('.trycloudflare.com')) {
+        const direct = target.hostname === 'kysafe.ddns.net' && (target.protocol === 'https:' || target.protocol === 'http:');
+        const tunnel = target.protocol === 'https:' && target.hostname.endsWith('.trycloudflare.com');
+        if (!direct && !tunnel) {
           throw new Error('Adres gry nie jest jeszcze skonfigurowany.');
         }
         status.textContent = 'Serwer znaleziony. Przekierowuję…';
